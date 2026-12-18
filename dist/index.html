@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="FinGuard — COD payment reconciliation and revenue discrepancy audit."><title>FinGuard AI | Revenue audit</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3 27 8v9c0 6-6 10-11 12C11 27 5 23 5 17V8l11-5Z" stroke="currentColor" stroke-width="2.2"/><path d="m10 16 4 4 8-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>FinGuard <b>AI</b><small>FINANCIAL INTELLIGENCE</small></div></div>
+<div class="nav-label">WORKSPACE</div>
+<nav><button class="nav active" data-page="overview"><span>◫</span> Overview</button><button class="nav" data-page="transactions"><span>☷</span> Reconciliation <b id="issueBadge" class="badge"></b></button><button class="nav" data-page="sources"><span>⇧</span> Data sources</button></nav>
+<div class="nav-label">TOOLS</div><nav><button class="nav" data-page="insights"><span>✦</span> AI insights</button><button class="nav" data-page="workspaces"><span>▦</span> Companies</button><button class="nav" data-page="integrations"><span>⇄</span> Live connections</button><button class="nav" data-page="disputes"><span>⚑</span> Dispute center</button><button class="nav" data-page="reports"><span>▤</span> Reports</button><button class="nav" data-page="settings"><span>⚙</span> Audit settings</button></nav>
+<div class="sidebar-bottom"><div class="privacy"><span class="privacy-dot"></span><div><strong>Local workspace</strong><small>Saved to local database</small></div></div><div class="profile"><div class="avatar">VY</div><div><strong>Vivek Yadav</strong><small>Finance workspace</small></div></div></div>
+</aside>
+<main><header class="topbar"><div class="crumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-actions"><select id="workspaceSelect" aria-label="Company workspace"><option>Loading…</option></select><span id="mode" class="mode"><i></i> Demo data</span><button class="btn secondary" id="demoBtn">Load demo</button></div></header>
+<div id="content"></div><footer>FinGuard AI · Local financial intelligence <span>All amounts in INR · Not a confirmed loss assessment</span></footer>
+</main></div><div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script></body></html>

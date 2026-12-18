@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {demoData,reconcile,loadCSV,csvString,schemas,demoDate} from './dist/engine.js';
+const demo=demoData(),round={};for(const k of Object.keys(schemas))round[k]=loadCSV(k,csvString(demo[k],schemas[k].fields));
+const result=reconcile(round,demoDate,7);
+assert.deepEqual(result,reconcile(demo,demoDate,7));
+assert.equal(result.duplicates,3);assert.equal(result.eligible,66);assert(result.risk>0);assert(result.pending>0);assert(result.rows.some(r=>r.status==='Overpaid'));assert(result.rows.some(r=>r.status==='Missing payment'));assert(result.rows.some(r=>r.status==='Short payment'));
+let d={orders:loadCSV('orders','order_id,amount,payment_method\nord1,100,COD\nord2,200,COD\nord3,300,COD\nord4,400,COD'),shipments:loadCSV('shipments','order_id,awb,shipment_status,delivered_date\nord1,a,delivered,2026-01-01\nord2,b,delivered,2026-01-01\nord3,c,delivered,2026-01-05\nord4,d,rto,'),remittances:loadCSV('remittances','remittance_id,awb,amount,remittance_date\nr1,a,100,2026-01-02\nr1,a,100,2026-01-02\nr2,b,50,2026-01-02\nr3,b,25,2026-01-03\nr4,b,125,2026-02-01')};
+let r=reconcile(d,'2026-01-10',7);assert.equal(r.expected,60000);assert.equal(r.received,17500);assert.equal(r.risk,12500);assert.equal(r.pending,30000);assert.equal(r.duplicates,1);assert.equal(r.matched,1);
+d.remittances.push({...d.remittances[0],amount_cents:5000});r=reconcile(d,'2026-01-10',7);assert.equal(r.expected,50000);assert.equal(r.received,7500);assert(r.rows.some(r=>r.status==='Conflicting payment ID'));
+assert.throws(()=>loadCSV('orders','order_id,amount,payment_method\nA,12.123,COD'),/amount/);assert.throws(()=>loadCSV('orders','order_id,amount\nA,10'),/Missing column/);assert.throws(()=>loadCSV('shipments','order_id,awb,shipment_status,delivered_date\nA,B,delivered,2026-02-30'),/delivered_date/);
+console.log('Reconciliation tests passed. Demo totals (paise):',JSON.stringify({expected:result.expected,received:result.received,risk:result.risk,pending:result.pending,eligible:result.eligible,duplicates:result.duplicates}));

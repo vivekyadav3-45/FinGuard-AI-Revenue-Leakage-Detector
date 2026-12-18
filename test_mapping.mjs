@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {suggestMapping,applyMapping} from './dist/mapping.js';
+let r=suggestMapping('orders','Merchant Order ID,Order Value,Payment Gateway\n test-01 ,"INR 2,500.00",Cash on Delivery (COD)');
+let d=applyMapping('orders',r,r.mapping);assert.equal(d[0].order_id,'TEST-01');assert.equal(d[0].amount_cents,250000);assert.equal(d[0].payment_method,'cod');
+r=suggestMapping('shipments','Order Reference,Waybill Number,Delivery State,Delivered On\nTEST-01,AB123,Successfully Delivered,18/12/2026');
+assert.throws(()=>applyMapping('shipments',r,r.mapping,'iso'),/delivered_date/);
+d=applyMapping('shipments',r,r.mapping,'dmy');assert.equal(d[0].delivered_date,'2026-12-18');assert.equal(d[0].shipment_status,'delivered');
+r=suggestMapping('remittances','Unknown Identifier,Unknown Tracking,Net Remitted,Paid On\nR1,A1,2000,12/18/2026');
+d=applyMapping('remittances',r,{remittance_id:0,awb:1,amount:2,remittance_date:3},'mdy');assert.equal(d[0].amount_cents,200000);assert.equal(d[0].remittance_date,'2026-12-18');
+assert.throws(()=>applyMapping('remittances',r,{remittance_id:0,awb:0,amount:2,remittance_date:3},'mdy'),/different/);
+r=suggestMapping('orders','Order Identifier,Amount,Payment Method\nBAD,-500,COD');assert.throws(()=>applyMapping('orders',r,r.mapping),/non-negative/);
+console.log('Smart mapping passed.');

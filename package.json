@@ -1,0 +1,1 @@
+{"name":"finguard-complete","private":true,"type":"module","version":"3.0.0","scripts":{"test":"node test.mjs && node test_mapping.mjs"}}
